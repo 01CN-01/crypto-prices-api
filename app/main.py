@@ -1,0 +1,6 @@
+from fastapi import FastAPI
+from .crypto import router
+
+app = FastAPI()
+
+app.include_app(router)

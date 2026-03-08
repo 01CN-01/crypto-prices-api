@@ -1,0 +1,58 @@
+import sqlite3
+import datetime
+
+def get_connection():
+    database = "data/crypto.db"
+    conn = sqlite3.connect(database)
+    return conn
+
+def create_table():
+    conn = get_connection()
+    cursor = conn.cursor()
+    
+    cursor.execute(
+        """
+        CREATE TABLE IF NOT EXISTS crypto(
+            symbol TEXT PRIMARY KEY,
+            price REAL,
+            fetched_at TEXT
+        )
+        """)
+    conn.commit()
+    conn.close()
+
+def fetch_last_updated():
+    conn = get_connection()
+    cursor = conn.cursor()
+    
+    symbol = "BTC"
+    
+    cursor.execute(
+        """
+        SELECT fetched_at FROM crypto
+        WHERE symbol = ?
+        """,(
+            symbol,
+        )
+    )
+    
+    fetch_all_data = cursor.fetchone()
+    time_data = fetch_all_data[0]
+    
+    return time_data
+    
+def sync_data(cursor, symbol, price, current_time):
+    cursor.execute(
+        """
+        INSERT INTO crypto
+            (symbol, price, fetched_at)
+        VALUES
+            (?, ?, ?)
+        """,(
+            symbol,
+            price,
+            current_time
+        ))
+    
+    
+    
