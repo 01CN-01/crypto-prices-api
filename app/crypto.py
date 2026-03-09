@@ -4,7 +4,7 @@ import requests
 from dotenv import load_dotenv
 import os
 from datetime import datetime, timezone
-from .database import create_table, fetch_last_updated, get_connection, sync_data, filter_data
+from .database import create_table, fetch_last_updated, get_connection, sync_data, filter_data, show_all_data
 
 router = APIRouter(prefix = "/crypto")
 
@@ -23,8 +23,12 @@ class Crypto(BaseModel):
     symbol: str
     price: float
     
-
-@router.post("/filter")
+@router.get("/all-crypto")
+def show_all():
+    update_crypto_prices()
+    return show_all_data()
+    
+@router.post("/filter-crypto")
 def filter_search(symbol: str = None,
                   price: float = None,):
     update_crypto_prices()
@@ -34,7 +38,7 @@ def filter_search(symbol: str = None,
 def update_crypto_prices():
     last_updated = fetch_last_updated()
     
-    timestamp = last_updated # Converts from string to datetime
+    timestamp = datetime.fromisoformat(last_updated) # Converts from string to datetime
     current_time = datetime.now(timezone.utc)# Current time
     
     if timestamp is None:

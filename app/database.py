@@ -48,16 +48,29 @@ def fetch_last_updated():
 def sync_data(cursor, symbol, price, current_time):
     cursor.execute(
         """
-        INSERT INTO crypto
-            (symbol, price, fetched_at)
-        VALUES
-            (?, ?, ?)
+        UPDATE crypto
+        SET price = ?, fetched_at = ?
+        WHERE symbol = ?
         """,(
-            symbol,
             price,
-            current_time
+            current_time,
+            symbol
         ))
 
+def show_all_data():
+    conn = get_connection()
+    cursor = conn.cursor()
+    
+    cursor.execute(
+        """
+        SELECT * FROM crypto
+        """)
+
+    data = cursor.fetchall()
+    conn.close()
+    
+    return data
+    
 def filter_data(symbol: str = None,
                 price: float = None):
     conn = get_connection()

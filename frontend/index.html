@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CryptoScope</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Bebas+Neue&family=Manrope:wght@300;400;600;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- Background canvas for particle effect -->
+  <canvas id="bgCanvas"></canvas>
+
+  <!-- Header -->
+  <header id="header">
+    <div class="header-inner">
+      <div class="logo">
+        <div class="logo-orb"></div>
+        <span class="logo-text">CRYPTO<em>SCOPE</em></span>
+      </div>
+      <div class="header-right">
+        <div class="live-indicator" id="liveIndicator">
+          <span class="live-dot"></span>
+          <span class="live-label" id="liveLabel">STANDBY</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main>
+    <div class="container">
+
+      <!-- Hero -->
+      <section class="hero">
+        <p class="hero-eyebrow">// REAL-TIME MARKET DATA</p>
+        <h1 class="hero-title">
+          Track Every<br/>
+          <span class="title-accent">Coin.</span>
+        </h1>
+        <p class="hero-sub">Powered by CoinMarketCap · Auto-syncs every 60 seconds</p>
+      </section>
+
+      <!-- Error bar -->
+      <div class="error-bar" id="errorBar">
+        <span class="error-icon">!</span>
+        <span id="errorMsg">Something went wrong.</span>
+      </div>
+
+      <!-- Action row -->
+      <div class="action-row">
+        <button class="btn-load" id="btnLoad" onclick="loadAll()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.91"/></svg>
+          LOAD ALL CRYPTO
+        </button>
+        <div class="spinner" id="spinner"></div>
+        <span class="record-count" id="recordCount"></span>
+      </div>
+
+      <!-- Filter panel -->
+      <div class="filter-panel">
+        <div class="filter-label">FILTER</div>
+        <div class="filter-fields">
+          <div class="field-group">
+            <label class="field-label" for="filterSymbol">SYMBOL</label>
+            <input class="field-input" id="filterSymbol" type="text" placeholder="BTC, ETH, SOL…" maxlength="10" autocomplete="off"/>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="filterPrice">MAX PRICE (USD)</label>
+            <input class="field-input" id="filterPrice" type="number" placeholder="50000" min="0"/>
+          </div>
+          <div class="filter-actions">
+            <button class="btn-search" onclick="filterCrypto()">SEARCH</button>
+            <button class="btn-clear" onclick="clearFilter()">CLEAR</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats strip -->
+      <div class="stats-strip" id="statsStrip">
+        <div class="stat-card">
+          <div class="stat-label">RESULTS</div>
+          <div class="stat-val" id="sCount">—</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-card">
+          <div class="stat-label">HIGHEST</div>
+          <div class="stat-val accent" id="sHigh">—</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-card">
+          <div class="stat-label">LOWEST</div>
+          <div class="stat-val" id="sLow">—</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-card">
+          <div class="stat-label">AVG PRICE</div>
+          <div class="stat-val" id="sAvg">—</div>
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div class="table-container">
+        <div class="table-head">
+          <div class="th rank">#</div>
+          <div class="th symbol">SYMBOL</div>
+          <div class="th price">PRICE (USD)</div>
+          <div class="th bar">RELATIVE</div>
+        </div>
+        <div class="table-body" id="tableBody">
+          <div class="empty-state" id="emptyState">
+            <div class="empty-glyph">◎</div>
+            <p>Hit <strong>LOAD ALL CRYPTO</strong> to pull live data.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-ts" id="footerTs"></div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
