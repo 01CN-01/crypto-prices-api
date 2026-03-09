@@ -37,6 +37,10 @@ def fetch_last_updated():
     )
     
     fetch_all_data = cursor.fetchone()
+    
+    if fetch_all_data == None:
+        return None
+    
     time_data = fetch_all_data[0]
     
     return time_data
@@ -53,6 +57,29 @@ def sync_data(cursor, symbol, price, current_time):
             price,
             current_time
         ))
+
+def filter_data(symbol: str = None,
+                price: float = None):
+    conn = get_connection()
+    cursor = conn.cursor()
+    
+    query = "SELECT * FROM crypto WHERE 1=1"
+    params = []
+    
+    if symbol:
+        query += " AND symbol = ?"
+        params.append(symbol)
+    
+    if price:
+        query += " AND price = ?"
+        params.append(price)
+    
+    cursor.execute(query, params)
+    
+    rows = cursor.fetchall()
+    conn.close()
+    
+    return rows
     
     
     

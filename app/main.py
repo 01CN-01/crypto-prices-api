@@ -3,4 +3,4 @@ from .crypto import router
 
 app = FastAPI()
 
-app.include_app(router)
+app.include_router(router)
